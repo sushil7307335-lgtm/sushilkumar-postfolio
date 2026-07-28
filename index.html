@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sushil Kumar | We Help Businesses Grow Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2a6df5;
+            --secondary: #ff6b35;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(42, 109, 245, 0.1);
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.1);
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-image {
+            flex: 0 0 300px;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .profile-pic {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 10px solid white;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.03);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .highlight {
+            color: var(--secondary);
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(42, 109, 245, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #1a56d4;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(42, 109, 245, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background-color: var(--secondary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            height: 80px;
+            width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(42, 109, 245, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .service-card .learn-more {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .service-card .learn-more i {
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .learn-more i {
+            transform: translateX(5px);
+        }
+
+        /* Project Section */
+        .project {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .project-header {
+            background: linear-gradient(90deg, var(--primary), #4d8aff);
+            padding: 30px;
+            color: white;
+        }
+
+        .project-header h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .project-content {
+            padding: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .feature-text h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(42, 109, 245, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .contact-details h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            color: var(--gray);
+        }
+
+        .target {
+            background-color: rgba(255, 107, 53, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .target h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-about p {
+            max-width: 300px;
+            color: #aaa;
+        }
+
+        .footer-links h4, .footer-services h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul, .footer-services ul {
+            list-style: none;
+        }
+
+        .footer-links li, .footer-services li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a, .footer-services a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover, .footer-services a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                order: 2;
+            }
+            
+            .hero-image {
+                order: 1;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 100;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .project-content {
+                padding: 30px 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .profile-pic {
+                width: 250px;
+                height: 250px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tagline {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+            
+            .services, .project, .contact {
+                padding: 70px 0;
+            }
+        }
+
+        /* ===== Service Detail Modal ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 26, 46, 0.6);
+            z-index: 2000;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin: auto;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--secondary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, var(--primary), #4d8aff);
+            color: white;
+            padding: 40px 40px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .modal-header-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.7rem;
+            margin-bottom: 6px;
+        }
+
+        .modal-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.98rem;
+        }
+
+        .modal-body {
+            padding: 35px 40px 40px;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+        .subservice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .subservice-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .subservice-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .subservice-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(255, 107, 53, 0.1);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .subservice-card h4 {
+            color: var(--dark);
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+
+        .support-banner {
+            margin-top: 35px;
+            background: linear-gradient(90deg, var(--primary), #4d8aff);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .support-banner h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .support-banner p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 18px;
+        }
+
+        .support-banner .btn {
+            background-color: white;
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .support-banner .btn:hover {
+            background-color: #f0f0f0;
+            color: var(--primary);
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 576px) {
+            .modal-header {
+                padding: 30px 25px 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .modal-body {
+                padding: 25px 20px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Sushil<span>Kumar</span></a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#project">Project</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Sushil Kumar</h1>
+                <div class="tagline">We Help Businesses <span class="highlight">Grow Online</span></div>
+                <p class="description">
+                    With the best marketing plans tailored for your business needs. Our comprehensive services include web development, app development, digital marketing, lead funnel optimization, AI automation, and more. We focus on delivering results without the high monthly bills.
+                </p>
+                <a href="#contact" class="btn">Get In Touch</a>
+            </div>
+            <div class="hero-image">
+                <img src="sushil.jpeg" alt="Sushil Kumar" class="profile-pic">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="openModal('web-development')">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Custom, responsive websites that drive engagement and conversions for your business.</p>
+                    <span class="learn-more">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="service-card" onclick="openModal('app-development')">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>App Development</h3>
+                    <p>Native and cross-platform mobile applications to reach your customers anywhere.</p>
+                    <span class="learn-more">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="service-card" onclick="openModal('digital-marketing')">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Digital Marketing</h3>
+                    <p>Strategic marketing campaigns to increase visibility and grow your customer base.</p>
+                    <span class="learn-more">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="service-card" onclick="openModal('lead-funnel')">
+                    <div class="service-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>Lead Funnel</h3>
+                    <p>Optimized conversion funnels that turn visitors into loyal customers.</p>
+                    <span class="learn-more">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="service-card" onclick="openModal('ai-automation')">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Automation</h3>
+                    <p>Intelligent automation solutions to streamline operations and reduce costs.</p>
+                    <span class="learn-more">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="service-card" onclick="openModal('business-growth')">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Business Growth</h3>
+                    <p>Comprehensive strategies to scale your business with measurable results.</p>
+                    <span class="learn-more">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Section -->
+    <section class="project" id="project">
+        <div class="container">
+            <h2 class="section-title">Recent Project</h2>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Learning Management System (LMS) App</h3>
+                    <p>A comprehensive educational platform with advanced features</p>
+                </div>
+                <div class="project-content">
+                    <p>This LMS application provides a complete solution for online education with a focus on affordability and user experience.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Pre-recorded & Live Classes</h4>
+                                <p>Interactive learning with both pre-recorded content and live sessions with real-time chat and material support.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Secure Payment Integration</h4>
+                                <p>Multiple payment gateways with top-tier security to ensure safe and seamless transactions.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>User-Friendly UI/UX</h4>
+                                <p>Intuitive and responsive design that works flawlessly across all devices and screen sizes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="target">
+                        <h4><i class="fas fa-bullseye"></i> Key Achievement</h4>
+                        <p>We successfully delivered a comprehensive LMS solution that ensures users <strong>do not get high monthly bills</strong> while accessing premium educational features. Our focus on cost-effective solutions makes quality education accessible to more learners.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Address</h4>
+                            <p>Noida Sector-15<br>Delhi, 201301</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+91-7307335835</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Service Area</h4>
+                            <p>We also work on nearby cities. Our one and only target is local businesses.</p>
+                        </div>
+                    </div>
+                    <div class="target">
+                        <h4><i class="fas fa-crosshairs"></i> Our Focus</h4>
+                        <p>We specialize in helping <strong>local businesses</strong> establish and grow their online presence with tailored solutions that fit their unique needs and budgets.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: var(--dark); margin-bottom: 20px;">Ready to Grow Your Business Online?</h3>
+                    <p style="color: var(--gray); margin-bottom: 30px;">Let's discuss how we can help your business reach more customers and increase revenue with our customized marketing and development solutions.</p>
+                    <a href="tel:+917307335835" class="btn" style="background-color: var(--secondary);">
+                        <i class="fas fa-phone"></i> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Sushil<span>Kumar</span></div>
+                    <p>Helping local businesses grow online with customized marketing plans and development services that deliver results without the high monthly bills.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#project">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#" onclick="openModal('web-development'); return false;">Web Development</a></li>
+                        <li><a href="#" onclick="openModal('app-development'); return false;">App Development</a></li>
+                        <li><a href="#" onclick="openModal('digital-marketing'); return false;">Digital Marketing</a></li>
+                        <li><a href="#" onclick="openModal('ai-automation'); return false;">AI Automation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Sushil Kumar. All Rights Reserved. | We Help Businesses Grow Online</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modal-web-development">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('web-development')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fas fa-code"></i></div>
+                <div>
+                    <h2>Web Development</h2>
+                    <p>Custom, responsive websites and complete web solutions that drive engagement, conversions and long-term growth for your business.</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="subservice-grid">
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-building"></i></div>
+                        <h4>Business Website</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-cart-shopping"></i></div>
+                        <h4>E-commerce Website</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-rectangle-ad"></i></div>
+                        <h4>Landing Page Design</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Custom Web Application</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-arrows-rotate"></i></div>
+                        <h4>Website Redesign</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-gauge-high"></i></div>
+                        <h4>Website Speed Optimization</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                        <h4>SEO Optimization</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                        <h4>Website Maintenance</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-server"></i></div>
+                        <h4>Hosting & Domain Setup</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-lock"></i></div>
+                        <h4>Security & Backup</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-credit-card"></i></div>
+                        <h4>Payment Gateway Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-plug"></i></div>
+                        <h4>API Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-robot"></i></div>
+                        <h4>AI Chatbot Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-whatsapp"></i></div>
+                        <h4>WhatsApp Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>Google Analytics Setup</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-filter"></i></div>
+                        <h4>Lead Generation System</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h4>Booking & Appointment System</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-users-gear"></i></div>
+                        <h4>CRM Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-gauge"></i></div>
+                        <h4>Admin Dashboard Development</h4>
+                    </div>
+                </div>
+                <div class="support-banner">
+                    <h3><i class="fas fa-headset"></i> Ongoing Technical Support</h3>
+                    <p>Har project ke saath continuous support diya jata hai taaki aapka business bina rukawat ke grow karta rahe.</p>
+                    <a href="#contact" class="btn" onclick="closeModal('web-development')"><i class="fas fa-phone"></i> Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-app-development">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('app-development')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div>
+                    <h2>App Development</h2>
+                    <p>Native, cross-platform and custom mobile applications built to reach your customers anywhere, on any device.</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="subservice-grid">
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-android"></i></div>
+                        <h4>Android App Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-apple"></i></div>
+                        <h4>iOS App Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-shuffle"></i></div>
+                        <h4>Cross-Platform App Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-mobile-screen-button"></i></div>
+                        <h4>Custom Mobile App Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-cart-shopping"></i></div>
+                        <h4>E-commerce App Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-utensils"></i></div>
+                        <h4>Food Delivery App Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h4>Booking & Appointment Apps</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-users-gear"></i></div>
+                        <h4>CRM & ERP Mobile Apps</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-robot"></i></div>
+                        <h4>AI-Powered Mobile Apps</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-credit-card"></i></div>
+                        <h4>Payment Gateway Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-bell"></i></div>
+                        <h4>Push Notification Setup</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-map-location-dot"></i></div>
+                        <h4>Google Maps Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-gauge"></i></div>
+                        <h4>Admin Dashboard Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-plug"></i></div>
+                        <h4>API Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-store"></i></div>
+                        <h4>App Store & Play Store Deployment</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                        <h4>App Maintenance & Support</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-gauge-high"></i></div>
+                        <h4>Performance Optimization</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-shield-halved"></i></div>
+                        <h4>Security & Data Protection</h4>
+                    </div>
+                </div>
+                <div class="support-banner">
+                    <h3><i class="fas fa-headset"></i> Agency Service Package</h3>
+                    <p>Har project ke saath continuous support diya jata hai taaki aapka business bina rukawat ke grow karta rahe.</p>
+                    <a href="#contact" class="btn" onclick="closeModal('app-development')"><i class="fas fa-phone"></i> Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-digital-marketing">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('digital-marketing')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fas fa-bullhorn"></i></div>
+                <div>
+                    <h2>Digital Marketing</h2>
+                    <p>Strategic, data-driven marketing campaigns that increase visibility, generate leads and grow your customer base.</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="subservice-grid">
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                        <h4>Search Engine Optimization (SEO)</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-google"></i></div>
+                        <h4>Google Ads (PPC)</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-hashtag"></i></div>
+                        <h4>Social Media Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-facebook"></i></div>
+                        <h4>Facebook & Instagram Ads</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-youtube"></i></div>
+                        <h4>YouTube Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-pen-nib"></i></div>
+                        <h4>Content Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h4>Email Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-whatsapp"></i></div>
+                        <h4>WhatsApp Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-filter"></i></div>
+                        <h4>Lead Generation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-location-dot"></i></div>
+                        <h4>Local SEO & Google Business Profile</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-cart-shopping"></i></div>
+                        <h4>E-commerce Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-star"></i></div>
+                        <h4>Influencer Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-gears"></i></div>
+                        <h4>Marketing Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-robot"></i></div>
+                        <h4>AI-Powered Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                        <h4>Conversion Rate Optimization (CRO)</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h4>Analytics & Performance Reporting</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-shield-heart"></i></div>
+                        <h4>Online Reputation Management (ORM)</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-users-gear"></i></div>
+                        <h4>CRM Integration & Lead Funnel Optimization</h4>
+                    </div>
+                </div>
+                <div class="support-banner">
+                    <h3><i class="fas fa-headset"></i> Agency Service Package</h3>
+                    <p>Har project ke saath continuous support diya jata hai taaki aapka business bina rukawat ke grow karta rahe.</p>
+                    <a href="#contact" class="btn" onclick="closeModal('digital-marketing')"><i class="fas fa-phone"></i> Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-lead-funnel">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('lead-funnel')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fas fa-filter"></i></div>
+                <div>
+                    <h2>Lead Funnel</h2>
+                    <p>Optimized conversion funnels engineered to turn visitors into loyal, paying customers.</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="subservice-grid">
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-diagram-project"></i></div>
+                        <h4>Sales Funnel Strategy</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-rectangle-ad"></i></div>
+                        <h4>Landing Page Design</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4>Lead Capture Forms</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-users-gear"></i></div>
+                        <h4>CRM Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h4>Email & WhatsApp Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h4>Appointment Booking Funnel</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-diagram-successor"></i></div>
+                        <h4>Sales Pipeline Setup</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-seedling"></i></div>
+                        <h4>Lead Nurturing Campaigns</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-credit-card"></i></div>
+                        <h4>Payment Gateway Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h4>Funnel Analytics & Reporting</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-robot"></i></div>
+                        <h4>AI Chatbot Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                        <h4>Conversion Rate Optimization (CRO)</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-bullseye"></i></div>
+                        <h4>Retargeting Campaign Setup</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-flask"></i></div>
+                        <h4>A/B Testing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-arrows-rotate"></i></div>
+                        <h4>Ongoing Funnel Optimization</h4>
+                    </div>
+                </div>
+                <div class="support-banner">
+                    <h3><i class="fas fa-headset"></i> Agency Service Package</h3>
+                    <p>Har project ke saath continuous support diya jata hai taaki aapka business bina rukawat ke grow karta rahe.</p>
+                    <a href="#contact" class="btn" onclick="closeModal('lead-funnel')"><i class="fas fa-phone"></i> Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-ai-automation">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('ai-automation')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fas fa-robot"></i></div>
+                <div>
+                    <h2>AI Automation</h2>
+                    <p>Intelligent automation solutions that streamline operations, cut costs and free up your team's time.</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="subservice-grid">
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-robot"></i></div>
+                        <h4>AI Chatbot Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fab fa-whatsapp"></i></div>
+                        <h4>WhatsApp AI Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-users-gear"></i></div>
+                        <h4>CRM & Lead Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-diagram-project"></i></div>
+                        <h4>Sales Process Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h4>Email & Marketing Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-gears"></i></div>
+                        <h4>Workflow Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-file-invoice"></i></div>
+                        <h4>Document & Invoice Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-microphone-lines"></i></div>
+                        <h4>AI Voice Assistant</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-headset"></i></div>
+                        <h4>Customer Support Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-id-badge"></i></div>
+                        <h4>HR Process Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h4>AI Analytics Dashboard</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-pen-nib"></i></div>
+                        <h4>AI Content Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-cart-shopping"></i></div>
+                        <h4>E-commerce Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-plug"></i></div>
+                        <h4>API Integration</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-microchip"></i></div>
+                        <h4>Custom AI Automation Solutions</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-arrows-rotate"></i></div>
+                        <h4>Ongoing AI Support & Optimization</h4>
+                    </div>
+                </div>
+                <div class="support-banner">
+                    <h3><i class="fas fa-headset"></i> Agency Service Package</h3>
+                    <p>Har project ke saath continuous support diya jata hai taaki aapka business bina rukawat ke grow karta rahe.</p>
+                    <a href="#contact" class="btn" onclick="closeModal('ai-automation')"><i class="fas fa-phone"></i> Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-business-growth">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('business-growth')"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fas fa-chart-line"></i></div>
+                <div>
+                    <h2>Business Growth</h2>
+                    <p>Comprehensive strategies and execution to scale your business with measurable, sustainable results.</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="subservice-grid">
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-chess"></i></div>
+                        <h4>Business Consulting</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                        <h4>Market & Competitor Analysis</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-copyright"></i></div>
+                        <h4>Brand Development</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Website & App Solutions</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-bullhorn"></i></div>
+                        <h4>Digital Marketing</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-location-dot"></i></div>
+                        <h4>SEO & Local SEO</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-filter"></i></div>
+                        <h4>Lead Generation Systems</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-users-gear"></i></div>
+                        <h4>CRM & Sales Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-robot"></i></div>
+                        <h4>AI Business Automation</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                        <h4>Conversion Rate Optimization (CRO)</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-heart-circle-check"></i></div>
+                        <h4>Customer Retention Strategies</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h4>Business Analytics Dashboard</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-gauge-high"></i></div>
+                        <h4>Performance Tracking & Reporting</h4>
+                    </div>
+                    <div class="subservice-card">
+                        <div class="subservice-icon"><i class="fas fa-hand-holding-hand"></i></div>
+                        <h4>Growth Consulting & Ongoing Support</h4>
+                    </div>
+                </div>
+                <div class="support-banner">
+                    <h3><i class="fas fa-headset"></i> Business Growth Strategy</h3>
+                    <p>Har project ke saath continuous support diya jata hai taaki aapka business bina rukawat ke grow karta rahe.</p>
+                    <a href="#contact" class="btn" onclick="closeModal('business-growth')"><i class="fas fa-phone"></i> Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Service detail modal controls
+        function openModal(id) {
+            const modal = document.getElementById('modal-' + id);
+            if (!modal) return;
+            modal.classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById('modal-' + id);
+            if (!modal) return;
+            modal.classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        // Close modal when clicking outside the box
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('modal-open');
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(overlay => {
+                    overlay.classList.remove('active');
+                });
+                document.body.classList.remove('modal-open');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Add animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements to animate on scroll
+        document.querySelectorAll('.service-card, .project-card, .contact-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
